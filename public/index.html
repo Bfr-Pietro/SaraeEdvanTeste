@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sara & Edvan - Nosso Casamento</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menu Hambúrguer -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu Lateral -->
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-menu" id="closeMenu" aria-label="Fechar menu">&times;</button>
+        <ul>
+            <li><a href="#home" class="menu-link">Início</a></li>
+            <li><a href="#mensagem" class="menu-link">Nossa Mensagem</a></li>
+            <li><a href="#contador" class="menu-link">Contagem Regressiva</a></li>
+            <li><a href="#rsvp" class="menu-link">Confirmação</a></li>
+            <li><a href="#admin" class="menu-link" id="adminLoginLink">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeLoginModal">&times;</button>
+            <h2>Acesso Administrativo</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Usuário</label>
+                    <input type="text" id="adminUsername" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Senha</label>
+                    <input type="password" id="adminPassword" required autocomplete="current-password">
+                </div>
+                <div id="loginError" class="error-message"></div>
+                <button type="submit" class="submit-btn">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Painel Administrativo -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h1>Painel Administrativo</h1>
+            <button class="logout-btn" id="logoutBtn">Sair</button>
+        </div>
+        
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-tab="confirmations">Confirmações</button>
+            <button class="admin-tab-btn" data-tab="settings">Configurações</button>
+        </div>
+
+        <!-- Aba Confirmações -->
+        <div class="admin-tab-content active" id="confirmationsTab">
+            <div class="admin-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalConfirmations">0</div>
+                        <div class="stat-label">Total de Confirmações</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAttending">0</div>
+                        <div class="stat-label">Vão Comparecer</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAdults">0</div>
+                        <div class="stat-label">Adultos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalChildren">0</div>
+                        <div class="stat-label">Crianças</div>
+                    </div>
+                </div>
+                <div class="confirmations-table">
+                    <h2>Confirmações de Presença</h2>
+                    <div class="table-container">
+                        <table id="confirmationsTable">
+                            <thead>
+                                <tr>
+                                    <th>Nome Completo</th>
+                                    <th>WhatsApp</th>
+                                    <th>E-mail</th>
+                                    <th>Adultos</th>
+                                    <th>Crianças</th>
+                                    <th>Vai Comparecer</th>
+                                    <th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="confirmationsBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="loadingMessage" class="loading-message">Carregando confirmações...</div>
+                    <div id="noDataMessage" class="no-data-message" style="display: none;">Nenhuma confirmação ainda.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Configurações -->
+        <div class="admin-tab-content" id="settingsTab">
+            <div class="admin-content">
+                <div class="settings-container">
+                    <h2>Configurações do Site</h2>
+                    <form id="settingsForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="settingsWeddingDate">Data do Casamento</label>
+                            <input type="date" id="settingsWeddingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsMessage">Mensagem Especial dos Noivos</label>
+                            <textarea id="settingsMessage" rows="6" placeholder="Digite a mensagem que aparecerá na seção 'Nossa História'"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsLocation">Local do Evento</label>
+                            <input type="text" id="settingsLocation" placeholder="Endereço completo do casamento">
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsTime">Horário do Evento</label>
+                            <input type="time" id="settingsTime">
+                        </div>
+                        <button type="submit" class="submit-btn">Salvar Configurações</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <img src="/images/img-20260106-wa0012.jpg" alt="Sara e Edvan" class="hero-image">
+        <div class="hero-content">
+            <div class="hearts-container">
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+            </div>
+            <h1 class="names">
+                <span class="name fade-in">Sara</span>
+                <span class="ampersand">&</span>
+                <span class="name fade-in">Edvan</span>
+            </h1>
+            <p class="subtitle">Vamos nos casar!</p>
+            <div class="scroll-indicator">
+                <span>↓</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mensagem dos Noivos -->
+    <section id="mensagem" class="message-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="decorative-line"></span>
+                <h2>Nossa História</h2>
+                <span class="decorative-line"></span>
+            </div>
+            <div class="message-content">
+                <p class="special-message">
+                    É com imenso amor e alegria que convidamos você para celebrar conosco o início de uma nova jornada. 
+                    Após compartilharmos tantos momentos especiais, chegou o momento de unirmos nossas vidas para sempre. 
+                    Sua presença é fundamental para tornar este dia ainda mais memorável!
+                </p>
+                <div class="signature">
+                    <span>Com amor,</span>
+                    <span class="signature-names">Sara & Edvan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contador Regressivo -->
+    <section id="contador" class="countdown-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="decorative-line"></span>
+                <h2>Contagem Regressiva</h2>
+                <span class="decorative-line"></span>
+            </div>
+            <div class="wedding-date">
+                <p class="date-text">11 de Fevereiro de 2026</p>
+            </div>
+            <div class="countdown-grid">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">0</div>
+                    <div class="countdown-label">Dias</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">0</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">0</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">0</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário RSVP -->
+    <section id="rsvp" class="rsvp-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="decorative-line"></span>
+                <h2>Confirmação de Presença</h2>
+                <span class="decorative-line"></span>
+            </div>
+            <form class="rsvp-form" id="rsvpForm">
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp *</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adultos">Quantidade de Adultos (Incluindo você) *</label>
+                        <input type="number" id="adultos" name="adultos" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="criancas">Quantidade de Crianças (Até 7 anos)</label>
+                        <input type="number" id="criancas" name="criancas" min="0" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Vai comparecer? *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="comparecer" value="sim" required>
+                            <span>Sim, estarei presente!</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="comparecer" value="nao">
+                            <span>Infelizmente não poderei ir</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>Confirmar Presença</span>
+                </button>
+            </form>
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">✓</div>
+                <h3>Confirmação Enviada!</h3>
+                <p>Obrigado por confirmar sua presença.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mensagem Final -->
+    <section class="final-message">
+        <div class="container">
+            <div class="final-content">
+                <h2 class="final-title">Esperamos por você!</h2>
+                <p class="final-text">
+                    Sua presença é o maior presente que poderíamos receber. 
+                    Mal podemos esperar para celebrar este momento especial ao seu lado!
+                </p>
+                <div class="hearts-decoration">
+                    <span class="heart-icon">♥</span>
+                    <span class="heart-icon">♥</span>
+                    <span class="heart-icon">♥</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Sara & Edvan - Todos os direitos reservados</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
